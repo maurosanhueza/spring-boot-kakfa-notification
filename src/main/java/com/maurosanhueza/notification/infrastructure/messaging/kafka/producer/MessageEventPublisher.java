@@ -1,4 +1,4 @@
-package com.maurosanhueza.notification.service;
+package com.maurosanhueza.notification.infrastructure.messaging.kafka.producer;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.maurosanhueza.notification.dto.RequestMessageDTO;
@@ -9,13 +9,13 @@ import org.springframework.stereotype.Service;
 
 @Service
 @Log4j2
-public class MessageService {
+public class MessageEventPublisher {
 
     private static final String TOPIC = "notification";
     private KafkaTemplate<String, RequestMessageCreatedEvent> kafkaTemplate;
     private final ObjectMapper objectMapper;
 
-    public MessageService(KafkaTemplate<String, RequestMessageCreatedEvent> kafkaTemplate, ObjectMapper objectMapper){
+    public MessageEventPublisher(KafkaTemplate<String, RequestMessageCreatedEvent> kafkaTemplate, ObjectMapper objectMapper){
         this.kafkaTemplate = kafkaTemplate;
         this.objectMapper = objectMapper;
     }

@@ -1,4 +1,4 @@
-package com.maurosanhueza.notification.config;
+package com.maurosanhueza.notification.infrastructure.messaging.kafka.config;
 
 import com.maurosanhueza.notification.event.RequestMessageCreatedEvent;
 import org.apache.kafka.clients.producer.ProducerConfig;
